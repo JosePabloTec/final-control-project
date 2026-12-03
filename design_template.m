@@ -19,22 +19,24 @@ figure; rlocus(G); title('Root locus of the plant with a P controller');
 a  = 0.3;  p = 10;                       % given in the project brief
 L1 = (s + a)^2/(s*(s + p))*G;            % open loop with Kc = 1
 figure; rlocus(L1); title('Strategy 1: root locus');
+%% 
+
 % TODO (B3): choose Kc at the break-in point, where ALL closed-loop poles
 %            are real (data cursor, rlocfind, or sweep Kc = 15:0.5:30 and
 %            test pole(feedback(Kc*L1,1))). Expected: Kc ~ 20 to 22.
-Kc1 = NaN;                 % TODO
+Kc1 = 21;                 % TODO
 C1  = Kc1*(s + a)^2/(s*(s + p));
 % TODO (B4): verify Kc1 with the magnitude condition at the slowest pole.
 
 %% 3) Strategy 2 -- LEAD compensator by BODE + curvature feed-forward
 wgc = 1.75;  PM_target = 50;             % given in the project brief
 % TODO (B7): fill the lead-design steps, writing every number in the report
-phG   = NaN;               % TODO (a) phase of G at wgc, incl. ZOH  [deg]
-phim  = NaN;               % TODO (b) phase to add (+3 deg margin)  [deg]
-alpha = NaN;               % TODO (c)
-tl    = NaN;               % TODO (c)
+phG   = -185.012;               % TODO (a) phase of G at wgc, incl. ZOH  [deg]
+phim  = 58.012               % TODO (b) phase to add (+3 deg margin)  [deg]
+alpha = 12.172;               % TODO (c)
+tl    = 0.1638;               % TODO (c)
 Cl    = (1 + alpha*tl*s)/(1 + tl*s);
-Kc2   = NaN;               % TODO (d) |Kc2*Cl*G| = 1 at wgc
+Kc2   =  1.048;               % TODO (d) |Kc2*Cl*G| = 1 at wgc
 C2    = Kc2*Cl;
 % figure; margin(C2*G);    % (e) confirm wgc and PM in continuous time
 %  Feed-forward (B8): run_closed_loop applies dv_ff = v0*kappa/K when called
